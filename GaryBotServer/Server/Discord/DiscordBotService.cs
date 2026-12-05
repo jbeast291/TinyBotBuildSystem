@@ -1,5 +1,4 @@
 using Core;
-using Core.Config;
 using Discord;
 using Discord.Interactions;
 using Discord.WebSocket;
@@ -137,14 +136,14 @@ public class DiscordBotService : BackgroundService, IBuildNotifications
             : "*No builds attached.*";
 
         await SendMessageAsync(
-            $"# TRP Auto Build\n<@&{_options.RoleId}> - build completed successfully!\nRequested by {request.RequestedBy}\nBuild ID: `{request.Id}`\n{linksText}",
+            $"# {_options.ModAcronym.ToUpperInvariant()} Auto Build\n<@&{_options.RoleId}> - build completed successfully!\nRequested by {request.RequestedBy}\nBuild ID: `{request.Id}`\n{linksText}",
             ct);
     }
 
     public async Task NotifyBuildFailedAsync(BuildRequest request, Exception ex, CancellationToken ct = default)
     {
         await SendMessageAsync(
-            $"# TRP Auto Build\n<@Build failed or cancelled! ⚠️\nRequested by {request.RequestedBy}\nBuild ID: `{request.Id}`\n```\n{ex.Message}\n```",
+            $"# {_options.ModAcronym.ToUpperInvariant()} Auto Build\n<@Build failed or cancelled! ⚠️\nRequested by {request.RequestedBy}\nBuild ID: `{request.Id}`\n```\n{ex.Message}\n```",
             ct);
     }
 

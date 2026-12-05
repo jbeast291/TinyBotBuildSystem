@@ -1,7 +1,14 @@
 using CliWrap;
 using Core;
+using Microsoft.Extensions.Options;
 
 namespace GaryBotServer.Steps;
+
+public class PullAssetsStep(IOptions<GitHubOptions> options) 
+    : PullRepositoryStep("Assets", options.Value.AssetsRepoPath);
+
+public class PullCodeStep(IOptions<GitHubOptions> options) 
+    : PullRepositoryStep("Code", options.Value.CodeRepoPath);
 
 public abstract class PullRepositoryStep(string repoName, string repoPath) : IBuildStep
 {

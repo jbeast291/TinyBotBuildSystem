@@ -1,4 +1,3 @@
-using Core.Config;
 using Microsoft.Extensions.Options;
 
 namespace Core;

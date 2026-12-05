@@ -1,7 +1,6 @@
 using CliWrap;
 using CliWrap.Buffered;
 using Core;
-using Core.Config;
 using Microsoft.Extensions.Options;
 
 namespace GaryBotServer.Steps;

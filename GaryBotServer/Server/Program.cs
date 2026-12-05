@@ -1,5 +1,4 @@
 ﻿using Core;
-using Core.Config;
 using GaryBotServer;
 using GaryBotServer.Discord;
 using GaryBotServer.Steps;
@@ -40,7 +39,6 @@ internal class Program
                 services.AddSingleton<IBuildStep, BuildAssetBundlesStep>();
                 services.AddSingleton<IBuildStep, BuildSolutionStep>();
                 services.AddSingleton<IBuildStep, ZipFoldersStep>();
-                services.AddSingleton<IBuildStep, UploadBuildsStep>();
                 
                 // Other
                 
@@ -50,7 +48,6 @@ internal class Program
                 services.AddHostedService<BuildSchedulerService>();
                 
                 // Add Discord integration... cursed I know
-                
                 services.AddSingleton<DiscordBotService>();
 
                 services.AddSingleton<IBuildNotifications>(sp =>
@@ -58,6 +55,11 @@ internal class Program
 
                 services.AddHostedService(sp =>
                     sp.GetRequiredService<DiscordBotService>());
+
+                // HTTP server
+                services.AddSingleton<HTTPServerService>();
+                services.AddHostedService(sp => 
+                    sp.GetRequiredService<HTTPServerService>());
             })
             .Build();
 
