@@ -5,13 +5,14 @@ namespace GaryBotServer.Discord;
 
 public class BuildCommand(IBuildQueue buildQueue) : InteractionModuleBase<SocketInteractionContext>
 {
-    [SlashCommand("buildtrp", "Queue a new build of The Red Plague")]
+    [SlashCommand("buildbtw", "Queue a new build of Beneath The Waves")]
     public async Task BuildAsync()
     {
         var request = new BuildRequest
         {
             RequestedBy = $"<@{Context.User.Id}> ({Context.User.Username})"
         };
+        Console.WriteLine($"Queued build by {request.RequestedBy}");
 
         await buildQueue.EnqueueAsync(request);
 
