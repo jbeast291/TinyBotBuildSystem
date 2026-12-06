@@ -9,10 +9,12 @@ public class StopCommand : InteractionModuleBase<SocketInteractionContext>
     [SlashCommand("stop", "Ends any tasks on the current GaryBot instance")]
     public async Task StopAsync(bool clearQueue = true)
     {
+        await DeferAsync(ephemeral: true);
+
         var worker = BuildWorker.Singleton;
         if (worker == null)
         {
-            await RespondAsync(
+            await FollowupAsync(
                 "No worker detected!",
                 ephemeral: true);
             return;
@@ -23,7 +25,7 @@ public class StopCommand : InteractionModuleBase<SocketInteractionContext>
 
         if (!canceled)
         {
-            await RespondAsync(
+            await FollowupAsync(
                 "Found nothing to cancel.",
                 ephemeral: true);
         }
@@ -38,13 +40,13 @@ public class StopCommand : InteractionModuleBase<SocketInteractionContext>
 
         if (cancelComplete)
         {
-            await RespondAsync(
+            await FollowupAsync(
                 "Build canceled successfully.",
                 ephemeral: false);
         }
         else
         {
-            await RespondAsync(
+            await FollowupAsync(
                 "Timed out while canceling.",
                 ephemeral: false);
         }

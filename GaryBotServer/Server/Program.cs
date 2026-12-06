@@ -29,6 +29,8 @@ internal class Program
                     context.Configuration.GetSection("ScheduleOptions"));
                 services.Configure<DiscordOptions>(
                     context.Configuration.GetSection("DiscordOptions"));
+                services.Configure<FmodCliStudioOptions>(
+                    context.Configuration.GetSection("FmodCliStudioOptions"));
 
                 services.AddSingleton<WorkspaceManager>();
 
@@ -36,10 +38,10 @@ internal class Program
                 services.AddSingleton<IBuildStep, ClearBuildsFolder>();
                 services.AddSingleton<IBuildStep, PullAssetsStep>();
                 services.AddSingleton<IBuildStep, PullCodeStep>();
+                services.AddSingleton<IBuildStep, FmodCliBuild>();
                 services.AddSingleton<IBuildStep, BuildAssetBundlesStep>();
                 services.AddSingleton<IBuildStep, BuildSolutionStep>();
                 services.AddSingleton<IBuildStep, ZipFoldersStep>();
-                
                 // Other
                 
                 services.AddSingleton<BuildPipeline>();

@@ -37,6 +37,13 @@ public sealed class ScheduleOptions
     public required int BuildIntervalMinutes { get; init; } = 1440;
 }
 
+public sealed class FmodCliStudioOptions
+{
+    public required string FmodCLIExecutablePath { get; init; }
+    public required string FmodScriptPathWithinProjectScriptsFolder { get; init; }
+    public required string FmodProjectPath { get; init; }
+}
+
 public sealed class UploadOptions
 {
     public required string[] FolderNames { get; init; }

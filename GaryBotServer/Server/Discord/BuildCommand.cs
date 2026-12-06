@@ -8,6 +8,8 @@ public class BuildCommand(IBuildQueue buildQueue) : InteractionModuleBase<Socket
     [SlashCommand("qbuild", "Queue a new build of Beneath The Waves")]
     public async Task BuildAsync()
     {
+        await DeferAsync(ephemeral: false);
+
         var request = new BuildRequest
         {
             RequestedBy = $"<@{Context.User.Id}> ({Context.User.Username})"
@@ -16,7 +18,7 @@ public class BuildCommand(IBuildQueue buildQueue) : InteractionModuleBase<Socket
 
         await buildQueue.EnqueueAsync(request);
 
-        await RespondAsync(
+        await FollowupAsync(
             $"Queued build `{request.Id}` requested by {Context.User.Mention}.",
             ephemeral: false);
     }
