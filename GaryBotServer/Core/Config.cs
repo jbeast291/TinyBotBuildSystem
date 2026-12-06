@@ -40,5 +40,5 @@ public sealed class ScheduleOptions
 public sealed class UploadOptions
 {
     public required string[] FolderNames { get; init; }
-    public required string FolderId { get; init; }
+    public required string uploadUrl { get; init; } = "http://localhost:8080";
 }

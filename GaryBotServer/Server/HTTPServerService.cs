@@ -7,7 +7,8 @@ namespace GaryBotServer;
 
 public class HTTPServerService(WorkspaceManager workspace) : BackgroundService
 {
-    private const string Prefix = "http://localhost:8080/";
+    //RUN: netsh http add urlacl url=http://+:8080/ user=Everyone
+    private const string Prefix = "http://+:8080/";
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken) {
 
@@ -33,7 +34,7 @@ public class HTTPServerService(WorkspaceManager workspace) : BackgroundService
         string path = Uri.UnescapeDataString(context.Request.Url?.AbsolutePath ?? "/").TrimStart('/');
         if (string.IsNullOrWhiteSpace(path))
         {
-            await SendTextAsync(response, HttpStatusCode.OK, "Put files in ./downloads and open /<filename>");
+            await SendTextAsync(response, HttpStatusCode.OK, "No download specified!");
             return;
         }
 
