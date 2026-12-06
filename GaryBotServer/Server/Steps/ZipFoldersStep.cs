@@ -19,7 +19,7 @@ public sealed class ZipFoldersStep(IOptions<PathOptions> pathOptions, IOptions<U
             await ZipFile.CreateFromDirectoryAsync(
                 fullFolderPath,
                 workspace.CreateUploadZipFilePath(folder, request, out string fileName),
-                CompressionLevel.SmallestSize,
+                CompressionLevel.Optimal,
                 true,
                 ct
             );
