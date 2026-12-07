@@ -24,11 +24,11 @@ public class WorkspaceManager(IOptions<PathOptions> options)
         return workspace;
     }
 
-    public string CreateUploadZipFilePath(string shortFolderName, BuildRequest request, out string fileName)
+    public string CompressFilePath(string shortFolderName, BuildRequest request, out string fileName)
     {
         var folder = GetBuildsFolderPath();
         var timeString = request.RequestedAt.ToString("yyyy-MM-dd-HH-mm-ss");
-        fileName = $"{shortFolderName}-{timeString}.zip";
+        fileName = $"{shortFolderName}-{timeString}.7z";
         return Path.Combine(folder, fileName);
     }
 }

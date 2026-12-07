@@ -13,6 +13,7 @@
         <PackageReference Include="Extensions.Hosting" Version="2.3.0" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0-preview.1.26104.118" />
         <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0-preview.1.26104.118" />
+        <PackageReference Include="SharpSevenZip" Version="2.0.130" />
         <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0-preview.1.26104.118" />
         <ProjectReference Include="..\Core\Core.csproj" />
     </ItemGroup>

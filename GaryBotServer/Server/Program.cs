@@ -41,7 +41,7 @@ internal class Program
                 services.AddSingleton<IBuildStep, FmodCliBuild>();
                 services.AddSingleton<IBuildStep, BuildAssetBundlesStep>();
                 services.AddSingleton<IBuildStep, BuildSolutionStep>();
-                services.AddSingleton<IBuildStep, ZipFoldersStep>();
+                services.AddSingleton<IBuildStep, CompressFolderStep>();
                 // Other
                 
                 services.AddSingleton<BuildPipeline>();
